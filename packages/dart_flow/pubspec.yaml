@@ -1,0 +1,7 @@
+name: dart_flow
+description: Flow API for structured asynchronous data pipelines in Dart.
+version: 2.0.0
+homepage: https://github.com/Moniepoint/dart-flow
+
+environment:
+  sdk: ^3.7.2

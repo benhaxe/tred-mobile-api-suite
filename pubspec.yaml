@@ -1,0 +1,13 @@
+name: tred_mobile_api_suite
+description: Unified API suite for Tred mobile apps — GraphQL, REST, Supabase, Firebase.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.7.2
+
+dependencies:
+  dart_flow:
+    path: packages/dart_flow
+  graphql_infra_tool:
+    path: packages/graphql_infra_tool
