@@ -1,0 +1,14 @@
+name: supabase_infra_tool
+description: Supabase infrastructure layer for Tred mobile apps — auth, database, storage, and realtime.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+  flutter: ^3.24.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.8.4
+  connectivity_plus: ^6.1.4

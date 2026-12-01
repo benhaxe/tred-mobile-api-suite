@@ -11,3 +11,9 @@ dependencies:
     path: packages/dart_flow
   graphql_infra_tool:
     path: packages/graphql_infra_tool
+  rest_infra_tool:
+    path: packages/rest_infra_tool
+  supabase_infra_tool:
+    path: packages/supabase_infra_tool
+  firebase_infra_tool:
+    path: packages/firebase_infra_tool
