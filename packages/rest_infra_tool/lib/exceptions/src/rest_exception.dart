@@ -1,8 +1,10 @@
-class RestException implements Exception {
+import 'package:tred_mobile_api_suite/tred_mobile_api_suite.dart';
+
+class RestException extends ApiException {
   const RestException({
-    required this.message,
-    this.statusCode,
-    this.cause,
+    required super.message,
+    super.statusCode,
+    super.cause,
   });
 
   factory RestException.fromResponse(int statusCode, String body) =>
@@ -10,11 +12,4 @@ class RestException implements Exception {
 
   factory RestException.fromException(Object exception) =>
       RestException(message: exception.toString(), cause: exception);
-
-  final String message;
-  final int? statusCode;
-  final Object? cause;
-
-  @override
-  String toString() => 'RestException($statusCode): $message';
 }

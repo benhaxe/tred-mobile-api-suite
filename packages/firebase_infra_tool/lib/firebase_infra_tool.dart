@@ -1,7 +1,5 @@
 library firebase_infra_tool;
 
-export 'connectivity/connectivity.dart';
+export 'package:tred_mobile_api_suite/tred_mobile_api_suite.dart';
 export 'exceptions/exceptions.dart';
-export 'models/models.dart';
-export 'result/result.dart';
 export 'services/services.dart';

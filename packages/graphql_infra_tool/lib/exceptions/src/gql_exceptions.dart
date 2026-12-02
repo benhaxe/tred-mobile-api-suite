@@ -1,18 +1,15 @@
-// ignore_for_file: deprecated_member_use_from_same_package
-
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:graphql_infra_tool/config/src/gql_exception_parser.dart';
 import 'package:graphql_infra_tool/exceptions/src/gql_error_model.dart';
+import 'package:tred_mobile_api_suite/tred_mobile_api_suite.dart';
 
-sealed class GQLException implements Exception {
-  const GQLException();
+sealed class GQLException extends ApiException {
+  const GQLException({required super.message, super.statusCode, super.cause});
 
   factory GQLException.fromException(
     dynamic exception, {
     List<GQLExceptionParser>? exceptionParsers,
   }) {
-    
-    // Project-level parsers
     if (exceptionParsers != null) {
       for (final parser in exceptionParsers) {
         final result = parser.parse(exception);
@@ -20,7 +17,6 @@ sealed class GQLException implements Exception {
       }
     }
 
-    // Built-in paths
     if (exception is Exception) {
       if (exception is OperationException) {
         if (exception.graphqlErrors.isNotEmpty) {
@@ -30,15 +26,14 @@ sealed class GQLException implements Exception {
           final extensions = graphqlError.extensions;
 
           return AppError(
-            AppErrorModel(
+            GQLErrorModel(
               message: errorMessage,
               code: errorCode,
               extensions: extensions,
             ),
           );
         }
-
-        return AppError(AppErrorModel(message: 'Unknown GraphQL error'));
+        return AppError(GQLErrorModel(message: 'Unknown GraphQL error'));
       } else if (exception is GQLException) {
         return exception;
       } else {
@@ -51,28 +46,19 @@ sealed class GQLException implements Exception {
       return const UnExpectedError();
     }
   }
-
-  AppErrorModel get errorModel {
-    return switch (this) {
-      UnableToProcessError() => AppErrorModel(
-        message: 'Unable to Process Data',
-      ),
-      UnExpectedError() => AppErrorModel(message: 'Unexpected Error occurred'),
-      AppError(:final errorModel) => errorModel,
-    };
-  }
 }
 
 class UnableToProcessError extends GQLException {
-  const UnableToProcessError();
+  const UnableToProcessError() : super(message: 'Unable to Process Data');
 }
 
 class UnExpectedError extends GQLException {
-  const UnExpectedError();
+  const UnExpectedError() : super(message: 'Unexpected Error occurred');
 }
 
 class AppError extends GQLException {
-  @override
-  final AppErrorModel errorModel;
-  const AppError(this.errorModel);
+  AppError(this.errorModel)
+      : super(message: errorModel.message ?? 'GraphQL error');
+  final GQLErrorModel errorModel;
+
 }

@@ -11,4 +11,5 @@ dependencies:
   flutter:
     sdk: flutter
   supabase_flutter: ^2.8.4
-  connectivity_plus: ^6.1.4
+  tred_mobile_api_suite:
+    path: ../..

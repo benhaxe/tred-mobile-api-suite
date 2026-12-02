@@ -14,6 +14,9 @@ dependencies:
   graphql_flutter: ^5.2.0
   gql_link: ^1.0.0+1
   gql: ^1.0.0+1
+  tred_mobile_api_suite:
+    path: ../..
+
 
 dev_dependencies:
   flutter_test:

@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:supabase_infra_tool/models/models.dart';
+import 'package:tred_mobile_api_suite/tred_mobile_api_suite.dart';
 
-sealed class InfraSupabaseException {
-  const InfraSupabaseException();
+sealed class InfraSupabaseException extends ApiException {
+  const InfraSupabaseException({required super.message, super.statusCode, super.cause});
 
   static InfraSupabaseException from(Object exception) => switch (exception) {
         AuthException e => AppSupabaseAuthException(message: e.message, code: e.code),
@@ -13,44 +13,27 @@ sealed class InfraSupabaseException {
         SocketException _ => const NoInternetException(),
         _ => UnHandledException(exception.toString()),
       };
-
-  AppErrorModel toErrorModel() => switch (this) {
-        AppSupabaseAuthException(:final message, :final code) =>
-          AppErrorModel(code: code, message: message),
-        AppPostgresException(:final message, :final code) =>
-          AppErrorModel(code: code, message: message),
-        AppStorageException(:final message, :final code) =>
-          AppErrorModel(code: code, message: message),
-        NoInternetException() =>
-          const AppErrorModel(code: 'noInternetConnection', message: 'No internet connection'),
-        UnHandledException(:final message) =>
-          AppErrorModel(code: 'unhandled', message: message),
-      };
 }
 
 final class AppSupabaseAuthException extends InfraSupabaseException {
-  const AppSupabaseAuthException({this.message, this.code});
-  final String? message;
+  const AppSupabaseAuthException({required super.message, this.code});
   final String? code;
 }
 
 final class AppPostgresException extends InfraSupabaseException {
-  const AppPostgresException({this.message, this.code});
-  final String? message;
+  const AppPostgresException({required super.message, this.code});
   final String? code;
 }
 
 final class AppStorageException extends InfraSupabaseException {
-  const AppStorageException({this.message, this.code});
-  final String? message;
+  const AppStorageException({required super.message, this.code});
   final String? code;
 }
 
 final class NoInternetException extends InfraSupabaseException {
-  const NoInternetException();
+  const NoInternetException() : super(message: 'No internet connection');
 }
 
 final class UnHandledException extends InfraSupabaseException {
-  const UnHandledException([this.message]);
-  final String? message;
+  const UnHandledException([String? msg]) : super(message: msg ?? 'Something went wrong');
 }

@@ -20,7 +20,8 @@ class NetworkConnectionImpl implements NetworkConnection {
   }
 
   @override
-  Stream<bool> get listenToDeviceConnection => _connectivity.onConnectivityChanged.map(
+  Stream<bool> get listenToDeviceConnection =>
+      _connectivity.onConnectivityChanged.map(
         (results) => results.any((r) =>
             r == ConnectivityResult.mobile ||
             r == ConnectivityResult.wifi ||
